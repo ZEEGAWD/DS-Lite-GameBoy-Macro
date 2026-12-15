@@ -2,11 +2,26 @@
 
 A DIY hardware modification that transforms an original Nintendo DS Lite into a single-screen handheld console dedicated to playing Game Boy Advance games.
 
-This project documents my conversion of an old Nintendo DS Lite, reusing its original motherboard, lower LCD, buttons and speaker.
+This project showcases my conversion of an old Nintendo DS Lite, reusing its original motherboard, lower LCD, buttons and speaker.
 
-One of the main points of this build is that I used a conventional, physically larger **330Ω resistor** instead of the tiny SMD resistor normally recommended for this modification. Despite its larger size, I managed to fit it inside the original housing.
+One of the interesting aspects of this build is the use of a conventional, physically larger **330Ω resistor** instead of the tiny SMD resistor normally used in this modification.
 
-This repository showcases my build and the alternative component I used. It is not intended to be a detailed, step-by-step conversion guide.
+This repository is intended to showcase what I did and demonstrate that the conversion is possible using a larger resistor. It is not a detailed, step-by-step walkthrough.
+
+---
+
+## Table of Contents
+
+- [Project Overview](#project-overview)
+- [Final Result](#final-result)
+- [Components and Tools](#components-and-tools)
+- [The Conversion](#the-conversion)
+  - [Resistor Modification](#resistor-modification--the-main-difference)
+  - [Speaker Installation](#speaker-installation)
+  - [Testing and Assembly](#testing-and-assembly)
+- [My Modifications](#my-modifications)
+- [Step-by-Step Guide and References](#step-by-step-guide-and-references)
+- [Final Thoughts](#final-thoughts)
 
 ---
 
@@ -22,13 +37,14 @@ The upper display's backlight circuit normally needs to be accounted for when pe
 
 Here is a video of my completed Game Boy Macro:
 
-[▶ Watch the final build](images/final-build.mp4)
+https://github.com/user-attachments/assets/0fdc87b3-1d93-47b7-b5e9-965b0bcc3e71
 
 ---
 
 ## Components and Tools
 
 ### Components
+
 - Nintendo DS Lite (donor console)
 - 330Ω conventional through-hole / axial resistor
 - Original Nintendo DS Lite speaker
@@ -36,6 +52,7 @@ Here is a video of my completed Game Boy Macro:
 - Insulation for exposed resistor leads and connections
 
 ### Tools
+
 - Tri-wing screwdriver
 - Small Phillips screwdriver
 - Soldering iron and solder
@@ -59,6 +76,7 @@ Most Game Boy Macro conversion guides recommend a small **0805 SMD resistor**, m
 I did not have a resistor with sufficiently small physical dimensions available, so I used a conventional, physically larger **330Ω axial resistor** instead.
 
 To make it fit inside the console, I:
+
 1. Identified the `LEDA2` and `LEDC2` connections on the motherboard.
 2. Prepared and bent the resistor leads to reach the required solder points.
 3. Soldered the resistor across the two connections.
@@ -85,6 +103,7 @@ Since the speaker is originally located in the upper display assembly, it had to
 ### Testing and Assembly
 
 After completing the modifications, I checked that:
+
 - The console powered on successfully.
 - The lower LCD displayed an image.
 - The buttons responded correctly.
@@ -98,7 +117,7 @@ After completing the modifications, I checked that:
 
 The main difference between my build and the conventional Game Boy Macro conversion is the resistor installation.
 
-Instead of using the small 0805 SMD resistor, I used a physically larger conventional 330Ω axial resistor. By adapting its leads and carefully arranging its position, I managed to fit it inside the original DS Lite housing.
+Instead of using the recommended small 0805 SMD resistor, I used a physically larger conventional 330Ω axial resistor. By adapting its leads and carefully arranging its position, I managed to fit it inside the original DS Lite housing.
 
 I also reused the original DS Lite speaker.
 
@@ -117,8 +136,9 @@ For anyone interested in performing the modification, I recommend following a de
 [The Broken Past – How to Make a Game Boy Macro from a DS Lite](https://www.youtube.com/watch?v=vM8WL5x7E6s)
 
 Additional references:
-- [Game Boy Macro – DS Lite Macro Tutorial](https://gameboymacro.com/macro-tutorial-ds-lite/) – Conversion overview, resistor installation and speaker connections.
-- [Boxy Pixel – DS Lite Macro Assembly Guide](https://www.boxypixel.com/pages/assembly-guide-ds-lite-macro) – Additional assembly reference.
+
+1. [Game Boy Macro – DS Lite Macro Tutorial](https://gameboymacro.com/macro-tutorial-ds-lite/) – Original conversion guide, including resistor installation and speaker connections.
+2. [Boxy Pixel – DS Lite Macro Assembly Guide](https://www.boxypixel.com/pages/assembly-guide-ds-lite-macro) – Additional assembly reference.
 
 ---
 
@@ -132,4 +152,4 @@ Overall, it was a great hands-on project involving console hardware modification
 
 ---
 
-**Disclaimer:** This is an unofficial DIY hardware modification. Disassembly, soldering and hardware modifications are performed at your own risk.
+**Disclaimer:** This is an unofficial DIY hardware modification. Nintendo DS Lite disassembly, soldering and hardware modifications are performed at your own risk.
