@@ -1,148 +1,254 @@
-# DS-Lite-GameBoy-Macro
-A DIY conversion of a Nintendo DS Lite into a Game Boy Macro.
 # Nintendo DS Lite → Game Boy Macro
 
-A DIY hardware project converting an old Nintendo DS Lite into a single-screen handheld console inspired by the original Game Boy Advance.
+A DIY hardware modification that transforms an original Nintendo DS Lite into a single-screen handheld console dedicated to playing Game Boy Advance games.
 
-The project reuses the original Nintendo DS Lite motherboard, lower LCD, buttons and internal components to create a device dedicated to playing Game Boy Advance games.
+This project documents the process of converting an old Nintendo DS Lite into a Game Boy Macro, reusing its original motherboard, lower LCD, buttons and speaker.
+
+One of the interesting aspects of this build is the use of a conventional, physically larger 330Ω resistor instead of the tiny SMD resistor normally used in this modification.
+
+---
+
+## Table of Contents
+
+- [Project Overview](#project-overview)
+- [Final Result](#final-result)
+- [Components and Tools](#components-and-tools)
+- [The Conversion Process](#the-conversion-process)
+  - [1. Disassembling the Nintendo DS Lite](#1-disassembling-the-nintendo-ds-lite)
+  - [2. Removing the Upper Display](#2-removing-the-upper-display)
+  - [3. Installing the Resistor](#3-installing-the-resistor)
+  - [4. Speaker Installation and Wiring](#4-speaker-installation-and-wiring)
+  - [5. Testing the Electronics](#5-testing-the-electronics)
+  - [6. Final Assembly](#6-final-assembly)
+- [My Modifications](#my-modifications)
+- [Final Thoughts](#final-thoughts)
+- [References](#references)
+
+---
 
 ## Project Overview
 
-The Game Boy Macro is a community-created modification that transforms a Nintendo DS Lite into a single-screen handheld.
+The Game Boy Macro is a community-created modification that repurposes a Nintendo DS Lite into a single-screen handheld.
 
-Instead of using both displays, the upper display is removed and the lower display becomes the only screen. Some hardware modifications are necessary to allow the console to boot without detecting the original upper display.
+The DS Lite already supports Game Boy Advance cartridges through its GBA cartridge slot. By removing the upper display and modifying the motherboard, the console can operate using only its lower LCD.
 
-### Final Result
+The main challenge is that the DS Lite normally expects the upper display's backlight circuit to be present. A resistor must therefore be installed between two specific motherboard connections to allow the console to boot without the upper display.
 
-<!-- Add your best photograph of the completed console here -->
+This project follows the traditional Game Boy Macro conversion method, with a small variation in the physical installation of the resistor.
+
+## Final Result
+
+<!-- Replace with a photograph of your completed console -->
 
 ![Completed Game Boy Macro](images/final-build.jpg)
 
-## Hardware and Components
+## Components and Tools
+
+### Components
 
 - Nintendo DS Lite (donor console)
-- 330Ω resistor (larger physical package used in this build)
-- Original Nintendo DS Lite speaker(s)
-- Electrical wires
-- Solder and soldering iron
-- Phillips screwdriver
+- 330Ω resistor (conventional through-hole / axial type)
+- Original Nintendo DS Lite speaker
+- Electrical wire for speaker connections
+- Insulation for exposed resistor leads and connections
+
+### Tools
+
 - Tri-wing screwdriver
+- Small Phillips screwdriver
+- Soldering iron
+- Solder
 - Tweezers
-- Hot glue or suitable adhesive
-- Tools for modifying the plastic housing
+- Small wire cutters
+- Prying tool or plastic spudger
+- Hot glue gun or suitable adhesive
 
-## Conversion Process
+---
 
-### 1. Disassembling the Nintendo DS Lite
+# The Conversion Process
 
-The first step was to disassemble the original Nintendo DS Lite.
+## 1. Disassembling the Nintendo DS Lite
 
-- Remove the battery and battery cover.
-- Remove the screws securing the rear housing.
-- Carefully separate the two halves of the housing.
-- Disconnect the necessary ribbon cables and internal connections.
-- Remove the motherboard from the housing.
-- Disconnect and remove the upper LCD assembly.
+The first step is to carefully disassemble the original Nintendo DS Lite.
 
-The lower LCD, motherboard and necessary internal components must be preserved.
+1. Remove the battery and battery cover.
+2. Remove the screws securing the rear housing.
+3. Carefully separate the rear housing from the console.
+4. Disconnect the necessary ribbon cables and internal connections.
+5. Carefully remove the motherboard from the housing.
+6. Keep the lower LCD and its ribbon cable intact.
 
-**Important:** The Wi-Fi/BIOS module must remain connected for the console to boot.
+Take care when handling the ribbon cable connectors. Their locking mechanisms are fragile and can easily be damaged.
 
-<!-- Add photograph of the disassembled DS -->
+<!-- Photograph of the original DS Lite before disassembly -->
+![Original Nintendo DS Lite](images/original-ds.jpg)
+
+<!-- Photograph of the disassembled console -->
 ![DS Lite disassembly](images/disassembly.jpg)
 
-### 2. Installing the Resistor
+## 2. Removing the Upper Display
 
-One of the most important parts of the conversion is making the DS Lite boot without its upper LCD.
+The upper LCD assembly is no longer needed for the Game Boy Macro conversion.
 
-The original modification uses a 330Ω resistor connected between the motherboard pads labelled `LEDA2` and `LEDC2`.
+Carefully disconnect and remove the upper display assembly while retaining the components needed for the conversion.
 
-This modification simulates the electrical condition expected from the upper display and allows the console to operate with only the lower screen.
+In particular:
 
-**My modification:**
+- Keep the lower LCD connected and functional.
+- Retain the original speaker, which can be reused.
+- Keep the Wi-Fi/BIOS module connected, as it is required for the DS Lite to boot.
 
-I did not have a small surface-mount resistor suitable for the available space. Instead, I used a physically larger resistor with the required resistance.
+The motherboard should now be accessible for the electrical modifications.
 
-Although the component was larger than the recommended one, I managed to fit it inside the console by carefully positioning and squeezing it into the available space.
+<!-- Photograph of the exposed motherboard -->
+![Exposed DS Lite motherboard](images/motherboard.jpg)
 
-The electrical resistance was selected for the modification; the difference was its physical size, not its resistance value.
+## 3. Installing the Resistor
 
-<!-- Add photograph showing the resistor and its position -->
-![Resistor installation](images/resistor-installation.jpg)
+This is one of the most important steps of the conversion.
 
-<!-- Add a close-up photograph of the resistor -->
-![Resistor close-up](images/resistor-closeup.jpg)
+The Nintendo DS Lite requires a 330Ω resistor between the motherboard pads labelled `LEDA2` and `LEDC2`.
 
-### 3. Speaker Installation
+This modification allows the motherboard to boot without the original upper display assembly.
 
-Since the original upper display assembly also contains the speakers, audio needs to be retained after removing it.
+### Standard method
 
-The speaker can be salvaged from the original upper assembly and connected directly to the motherboard.
+Most Game Boy Macro tutorials recommend using a small 0805 SMD resistor (approximately 2.0 × 1.25 mm).
 
-The typical DS Lite speaker connections are:
+However, I did not have a resistor with sufficiently small physical dimensions available.
 
-- Right speaker signal: `SPR0`
-- Left speaker signal: `SPL0`
-- Speaker ground: `VGND` or an appropriate motherboard ground point.
+### My alternative installation
 
-Speaker wiring should be checked against the motherboard revision and the actual solder points before installation.
+Instead of using an SMD resistor, I used a conventional, physically larger axial resistor with the required 330Ω resistance.
 
-<!-- Add photograph of speaker wiring -->
-![Speaker installation](images/speaker-installation.jpg)
+To make it fit inside the console:
 
-### 4. Testing the Electronics
+1. I identified the `LEDA2` and `LEDC2` connections on the motherboard.
+2. I prepared the resistor leads so they could reach the required solder points.
+3. I bent the leads to create a suitable mounting arrangement.
+4. I connected the resistor across `LEDA2` and `LEDC2`.
+5. I used insulation on the relevant sections to prevent unwanted electrical contact.
+6. I positioned the resistor along the motherboard, making use of the available internal space.
 
-Before permanently assembling the console, test the modification.
+Although the resistor is considerably larger than the recommended SMD component, I managed to fit it inside the original housing by carefully arranging its position and leads.
 
-Check that:
+The electrical resistance remains 330Ω; only the physical size of the component differs.
+
+**Note:** The resistor must have the correct electrical value. Do not substitute a different resistance simply because the component fits better.
+
+### Resistor installation photographs
+
+<!-- Close-up showing the resistor and solder connections -->
+![330 Ohm resistor installation](images/resistor-closeup.jpg)
+
+<!-- Wider photograph showing how the resistor is positioned -->
+![Resistor positioning on motherboard](images/resistor-positioning.jpg)
+
+## 4. Speaker Installation and Wiring
+
+Since the original speaker is located in the upper display assembly, it needs to be removed and relocated.
+
+I reused the original DS Lite speaker and connected it to the motherboard using additional wires.
+
+The motherboard provides dedicated speaker connections:
+
+| Connection | Motherboard point |
+|---|---|
+| Right speaker signal | `SPR0` |
+| Left speaker signal | `SPL0` |
+| Speaker ground | Headphone jack ground |
+
+For a single-speaker installation, use the appropriate speaker signal connection and ground.
+
+### Installation process
+
+1. Open the original upper display assembly.
+2. Carefully remove the original speaker.
+3. Prepare two wires of suitable length.
+4. Solder the wires to the speaker terminals.
+5. Connect the speaker signal wire to the appropriate motherboard pad.
+6. Connect the ground wire to the appropriate ground point.
+7. Route the wires along the motherboard.
+8. Position the speaker inside the remaining console housing.
+
+The speaker should be positioned so that it does not interfere with the motherboard, buttons or housing.
+
+### Speaker installation photographs
+
+<!-- Photograph showing the speaker connections -->
+![Speaker wiring](images/speaker-installation.jpg)
+
+<!-- Photograph showing the complete internal arrangement -->
+![Internal layout before closing the console](images/internal-layout-before-closure.jpg)
+
+## 5. Testing the Electronics
+
+Before closing the console, it is important to verify that all modifications are working correctly.
+
+Reconnect the necessary components and perform an initial test.
+
+Check the following:
 
 - The console powers on successfully.
 - The lower LCD displays an image.
 - The buttons respond correctly.
 - The speaker produces sound.
-- The console can load a Game Boy Advance game.
+- The console can load a Game Boy Advance cartridge.
+- There are no loose wires or unintended electrical connections.
 
-It is much easier to troubleshoot electrical problems before completing the housing.
+It is much easier to troubleshoot problems while the motherboard is still accessible.
 
-### 5. Housing Modification and Assembly
+## 6. Final Assembly
 
-With the electronic modifications completed, the console can be assembled into its final single-screen configuration.
+Once the electronics have been tested, the console can be prepared for final assembly.
 
-- Prepare the housing for the removal of the upper display.
-- Make the necessary adjustments to the plastic housing to accommodate the remaining components.
-- Secure the speaker and resistor.
-- Ensure that wires do not interfere with the buttons or other moving parts.
-- Reassemble the console and check that everything fits properly.
+1. Carefully arrange the internal wiring.
+2. Make sure the resistor has sufficient clearance.
+3. Ensure that no exposed leads can touch other motherboard components or the housing.
+4. Secure the speaker in its final position.
+5. Check that the buttons and other components are correctly positioned.
+6. Carefully close the housing.
+7. Reinstall the screws and battery.
 
-<!-- Add photographs of the housing modifications -->
-![Housing modification](images/shell-modification.jpg)
+Pay particular attention to the resistor, as its larger physical dimensions make component clearance more important than in a conventional SMD installation.
 
-### 6. Final Result
+<!-- Photograph of the complete internal arrangement before closing -->
+![Final internal assembly](images/internal-layout-before-closure.jpg)
 
-The conversion is complete!
+## My Modifications
 
-An old Nintendo DS Lite has been repurposed into a Game Boy Macro, retaining its original hardware while providing a dedicated Game Boy Advance gaming experience.
+The main difference between my build and the standard Game Boy Macro tutorial is the resistor installation.
 
-<!-- Add final front and rear photographs -->
-![Finished console](images/final-build.jpg)
+Instead of using the recommended small 0805 SMD resistor, I used a conventional 330Ω axial resistor.
 
-![Back of the console](images/finished-console-back.jpg)
+Although it was physically larger, I adapted its leads and positioning to fit inside the original console.
 
-## Notes and Lessons Learned
+This allowed me to complete the conversion without having to obtain a smaller resistor.
 
-- A physically larger resistor can be used instead of the recommended small SMD package, provided the electrical value and connections are correct.
-- Component clearance is important when reassembling the housing.
-- Test the electronics before permanently securing everything.
-- Handle the ribbon cable connectors carefully, as they are fragile.
+I also reused the original DS Lite speaker rather than purchasing a replacement.
 
-## References
+These modifications demonstrate that the conversion can be completed using alternative components, provided the electrical requirements are respected and enough attention is given to internal component clearance.
 
-The following guides were useful references for understanding the conversion:
+## Final Thoughts
 
-- [Game Boy Macro – DS Lite Macro Tutorial](https://gameboymacro.com/macro-tutorial-ds-lite/)
-- [Boxy Pixel – DS Lite Macro Assembly Guide](https://www.boxypixel.com/pages/assembly-guide-ds-lite-macro)
-- [The Broken Past – How to Make a Game Boy Macro](https://www.youtube.com/watch?v=vM8WL5x7E6s)
+This project was a fun way to repurpose an old Nintendo DS Lite and give it a new purpose.
+
+The conversion retains much of the original hardware while transforming the console into a dedicated Game Boy Advance handheld.
+
+The resistor installation was the most interesting part of my build because I had to find an alternative to the small SMD component normally recommended in tutorials.
+
+Overall, the project was a great introduction to console hardware modification, soldering and working with small electronic components.
 
 ---
 
-**Disclaimer:** This is an unofficial DIY hardware modification. Perform soldering and disassembly at your own risk.
+## References
+
+The following resources were useful references for understanding and completing the Game Boy Macro conversion:
+
+1. [Game Boy Macro – DS Lite Macro Tutorial](https://gameboymacro.com/macro-tutorial-ds-lite/) – Original conversion guide, including resistor installation and speaker connections.
+2. [Boxy Pixel – DS Lite Macro Assembly Guide](https://www.boxypixel.com/pages/assembly-guide-ds-lite-macro) – Additional assembly reference.
+3. [The Broken Past – How to Make a Game Boy Macro from a DS Lite](https://www.youtube.com/watch?v=vM8WL5x7E6s) – Video tutorial covering the conversion process.
+
+---
+
+**Disclaimer:** This is an unofficial DIY hardware modification. Nintendo DS Lite disassembly, soldering and hardware modifications are performed at your own risk.
