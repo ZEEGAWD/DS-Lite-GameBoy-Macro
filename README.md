@@ -1,4 +1,4 @@
-# Nintendo DS Lite → Game Boy Macro
+# Nintendo DS Lite → Game Boy Macro with larger **330Ω resistor**
 
 A DIY hardware modification that transforms an original Nintendo DS Lite into a single-screen handheld console dedicated to playing Game Boy Advance games.
 
